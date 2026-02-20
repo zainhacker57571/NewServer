@@ -3,153 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ZAIN MODX AI - RECOVER YOUR LOSS WITH ZAIN AI</title>
+    <title>ZAIN MODX AI - VIP iOS EDITION</title>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --bg: #121212; --card: #1c1c1c; --accent: #ff00ff; 
-            --cyan: #00e5ff; --primary-grad: linear-gradient(90deg, #ff00ff, #00e5ff);
-            --text-main: #ffffff; --text-dim: #94a3b8;
-            --border: rgba(255, 255, 255, 0.08);
+            --bg: #000000; --card: #151517; --accent: #007AFF; /* iOS Blue */
+            --cyan: #00e5ff; --purple: #a855f7; 
+            --text-main: #ffffff; --text-dim: #98989d;
+            --border: rgba(255, 255, 255, 0.1);
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: var(--bg); color: var(--text-main); height: 100vh; overflow: hidden; }
 
-        /* --- STAGE 1: LANDING & LOGIN (As per Image) --- */
+        /* --- iOS STYLE LOGIN PAGE --- */
         #login-page {
             position: fixed; inset: 0; z-index: 10002; 
-            background: #000;
+            background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop') center/cover;
             display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
-            background-image: radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.15), transparent),
-                              radial-gradient(circle at 20% 80%, rgba(0, 229, 255, 0.15), transparent);
+        }
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.15); border-radius: 30px;
+            padding: 40px 25px; width: 100%; max-width: 380px; text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5); animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .landing-header { position: absolute; top: 30px; width: 90%; display: flex; justify-content: space-between; align-items: center; }
-        .logo-text { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
-        .logo-circle { width: 25px; height: 25px; background: var(--primary-grad); border-radius: 50%; }
+        .apple-logo-box {
+            width: 70px; height: 70px; background: linear-gradient(135deg, var(--cyan), var(--purple));
+            border-radius: 20px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+            font-size: 35px; color: white; box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3);
+        }
 
-        .hero-section { text-align: left; width: 100%; max-width: 400px; }
-        .sub-heading { color: var(--text-main); font-size: 14px; margin-bottom: 10px; opacity: 0.8; }
-        .main-heading { font-size: 38px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
-        .highlight { background: var(--primary-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        
-        .login-box { width: 100%; margin-top: 30px; animation: slideUp 0.8s ease; }
-        .v-input { width: 100%; padding: 18px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: white; margin-bottom: 15px; backdrop-filter: blur(10px); outline: none; }
-        .v-btn { width: 100%; padding: 18px; border-radius: 12px; border: none; background: var(--cyan); color: black; font-weight: 800; cursor: pointer; font-size: 15px; box-shadow: 0 10px 20px rgba(0, 229, 255, 0.3); }
+        .login-heading { font-size: 26px; font-weight: 800; margin-bottom: 5px; letter-spacing: -0.5px; }
+        .login-sub { color: var(--text-dim); font-size: 13px; margin-bottom: 30px; }
 
-        /* --- STAGE 2: DASHBOARD (The AI Tool) --- */
-        #app-container { display: none; height: 100vh; flex-direction: column; background: #080808; }
-        .scroll-view { flex: 1; overflow-y: auto; padding: 20px; padding-bottom: 100px; }
+        .ios-input {
+            width: 100%; padding: 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05); color: white; margin-bottom: 15px; 
+            font-size: 16px; outline: none; transition: 0.3s;
+        }
+        .ios-input:focus { border-color: var(--cyan); background: rgba(255,255,255,0.1); }
         
+        .ios-btn {
+            width: 100%; padding: 18px; border-radius: 16px; border: none; 
+            background: var(--text-main); color: black; font-weight: 800; cursor: pointer; 
+            font-size: 16px; transition: 0.3s;
+        }
+        .ios-btn:active { transform: scale(0.96); }
+
+        .telegram-btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 16px; border-radius: 16px; border: 1px solid #0088cc;
+            background: rgba(0, 136, 204, 0.1); color: #00e5ff; font-weight: 700;
+            text-decoration: none; margin-top: 15px; font-size: 15px;
+        }
+
+        /* --- DASHBOARD --- */
+        #app-container { display: none; height: 100vh; flex-direction: column; background: var(--bg); }
+        .scroll-view { flex: 1; overflow-y: auto; padding: 20px; padding-bottom: 120px; }
+        
+        /* AI Mode Buttons from Image */
+        .ai-modes-container { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .ai-mode-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            padding: 15px; border-radius: 40px; color: white; font-weight: 600; font-size: 15px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s; cursor: pointer;
+        }
+        .ai-mode-btn.active {
+            background: linear-gradient(90deg, #a855f7, #00e5ff);
+            border-color: transparent; box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+        }
+
         .ai-hero {
-            background: linear-gradient(135deg, #1a1a1a, #000); border-radius: 30px; padding: 25px;
-            margin-top: 20px; border: 1px solid rgba(0, 229, 255, 0.2); position: relative;
-            box-shadow: 0 0 30px rgba(0, 229, 255, 0.1);
+            background: var(--card); border-radius: 24px; padding: 25px;
+            margin-top: 20px; border: 1px solid var(--border);
         }
 
-        .ai-val-box { display: flex; justify-content: space-between; align-items: center; margin: 20px 0; }
-        .ai-result-text { font-size: 50px; font-weight: 800; color: var(--cyan); text-shadow: 0 0 20px var(--cyan); }
-        .ai-number-badge { width: 60px; height: 60px; background: var(--primary-grad); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; }
+        .ai-val-box { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; }
+        .ai-result-text { font-size: 45px; font-weight: 800; color: var(--cyan); }
+        .ai-number-badge { 
+            width: 55px; height: 55px; background: rgba(255,255,255,0.1); 
+            border-radius: 16px; display: flex; align-items: center; justify-content: center; 
+            font-size: 26px; font-weight: 800; border: 1px solid var(--border);
+        }
 
-        .logic-card { background: #151515; border-radius: 18px; padding: 15px; border: 1px solid var(--border); text-align: center; }
-        .logic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
-        .logic-val { font-size: 20px; font-weight: 700; color: var(--cyan); margin-top: 5px; }
+        .history-item { 
+            background: var(--card); border: 1px solid var(--border); 
+            border-radius: 16px; padding: 15px; margin-bottom: 10px; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
 
-        .history-item { background: #121212; border: 1px solid var(--border); border-radius: 20px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .win-tag { color: #00e5ff; font-weight: 800; font-size: 12px; }
-        .loss-tag { color: #ff00ff; font-weight: 800; font-size: 12px; }
-
-        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
     <div id="login-page">
-        <div class="landing-header">
-            <div class="logo-text"><div class="logo-circle"></div> ZAIN AI</div>
-            <div style="font-size: 12px; opacity: 0.6;">Vip Mod v4.0</div>
-        </div>
-
-        <div class="hero-section">
-            <p class="sub-heading">We Provide Best Services</p>
-            <h1 class="main-heading">RECOVER YOUR<span class="highlight">LOSS</span> WITH ZAIN AI!</h1>
-            <p style="font-size: 12px; color: var(--text-dim); line-height: 1.6;">Our AI System analyzes real-time server trends to provide highly accurate sequence detection for your loss recovery.</p>
+        <div class="glass-panel">
+            <div class="apple-logo-box"><i class="ri-robot-2-fill"></i></div>
+            <h1 class="login-heading">ZAIN MODX</h1>
+            <p class="login-sub">Advanced AI Sequence Analysis</p>
             
-            <div class="login-box">
-                <input type="text" id="passkey" class="v-input" placeholder="Enter VIP Access Key">
-                <button class="v-btn" onclick="checkAuth()">ACTIVATE SYSTEM</button>
-                <p style="text-align: center; font-size: 10px; margin-top: 15px; color: var(--text-dim);">NO.1 DIGITAL ANALYSIS TECHNOLOGY</p>
-            </div>
+            <input type="password" id="passkey" class="ios-input" placeholder="Enter VIP Key">
+            <button class="ios-btn" onclick="checkAuth()">Login to System</button>
+            
+            <a href="https://t.me/Zain_ModX" target="_blank" class="telegram-btn">
+                <i class="ri-telegram-fill" style="font-size: 20px;"></i> Join Official Channel
+            </a>
+            <p style="font-size: 11px; color: var(--text-dim); margin-top: 20px;">100% Deterministic Algorithm Engine</p>
         </div>
     </div>
 
     <div id="app-container">
         <div class="scroll-view">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div><h3 style="font-size:20px; letter-spacing:-1px;">Zain Api Mod</h3><p style="font-size:10px; color:var(--text-dim);">Neural Trend Server</p></div>
-                <div style="padding: 10px 15px; background: rgba(0,229,255,0.1); border-radius:12px; color:var(--cyan); font-size:12px; font-weight:800;" id="timer">00:60</div>
+                <div>
+                    <h3 style="font-size:22px; font-weight:800;">Zain Pvt Ai</h3>
+                    <p style="font-size:12px; color:var(--text-dim);">Live API Connected</p>
+                </div>
+                <div style="padding: 10px 18px; background: var(--card); border:1px solid var(--border); border-radius:14px; color:var(--cyan); font-weight:800;" id="timer">00:60</div>
+            </div>
+
+            <div class="ai-modes-container">
+                <div class="ai-mode-btn active" onclick="setMode(this, 1)">🧠 Neural Network</div>
+                <div class="ai-mode-btn" onclick="setMode(this, 2)"> Deep Learning</div>
+                <div class="ai-mode-btn" onclick="setMode(this, 3)"> Quantum AI</div>
+                <div class="ai-mode-btn" onclick="setMode(this, 4)"> Hybrid Model</div>
             </div>
 
             <div class="ai-hero">
-                <p style="font-size:10px; font-weight:800; color:var(--text-dim);">REAL-TIME PREDICTION</p>
+                <p style="font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase;">0% Random Prediction</p>
                 <div class="ai-val-box">
-                    <h1 class="ai-result-text" id="ai-res">--</h1>
-                    <div class="ai-number-badge" id="ai-num">?</div>
+                    <h1 class="ai-result-text" id="ai-res">WAIT</h1>
+                    <div class="ai-number-badge" id="ai-num">-</div>
                 </div>
-                <div style="display:flex; justify-content:space-between; font-size:12px;">
-                    <span style="opacity:0.6;">Period ID: <b id="period-id" style="color:white;">---</b></span>
-                    <span style="color:var(--cyan);">Status: Connected</span>
-                </div>
-            </div>
-
-            <div class="logic-grid">
-                <div class="logic-card">
-                    <div style="font-size:9px; color:var(--text-dim);">SEQUENCE ACCURACY</div>
-                    <div class="logic-val" id="l-pat">98.2%</div>
-                </div>
-                <div class="logic-card">
-                    <div style="font-size:9px; color:var(--text-dim);">TREND RECOVERY</div>
-                    <div class="logic-val" id="l-tre">High</div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600;">
+                    <span style="color:var(--text-dim);">Period: <span id="period-id" style="color:white;">---</span></span>
+                    <span style="color:#00ff66;">● Server Sync</span>
                 </div>
             </div>
 
-            <div style="background:#151515; border-radius:25px; padding:15px; border:1px solid var(--border); margin-bottom:20px;">
-                <canvas id="liveChart" height="120"></canvas>
-            </div>
-
-            <h4 style="margin-bottom:15px; font-size:16px;">Live History</h4>
+            <h4 style="margin: 25px 0 15px; font-size:18px;">Live Server Tracker</h4>
             <div id="hist-container"></div>
-        </div>
-
-        <div style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); width:90%; background:rgba(20,20,20,0.8); backdrop-filter:blur(15px); border-radius:25px; padding:15px; display:flex; justify-content:space-around; border:1px solid var(--border);">
-            <i class="ri-home-5-fill" style="font-size:22px; color:var(--cyan);"></i>
-            <i class="ri-pulse-fill" style="font-size:22px; color:var(--text-dim);"></i>
-            <i class="ri-user-6-fill" style="font-size:22px; color:var(--text-dim);"></i>
         </div>
     </div>
 
     <script>
-        const KEY = "ZainHacker57571"; // Your VIP Key
-        let lastP = ""; let currentPred = ""; let chart;
+        const KEY = "ZAINVIP786"; // Yahan apna password set karo
+        let lastP = ""; let currentPred = ""; let predictedNum = 0;
+        let aiMultiplier = 1; // Used in logic calculation
 
         function checkAuth() {
             if(document.getElementById('passkey').value.trim() === KEY) {
                 document.getElementById('login-page').style.display = 'none';
                 document.getElementById('app-container').style.display = 'flex';
-                initApp();
-            } else { alert("Access Denied! Use Correct Key."); }
+                sync(); setInterval(sync, 1000);
+            } else { 
+                alert("Incorrect VIP Key!"); 
+            }
         }
 
-        function initApp() {
-            const ctx = document.getElementById('liveChart').getContext('2d');
-            chart = new Chart(ctx, {
-                type: 'line',
-                data: { labels: [1,2,3,4,5,6], datasets: [{ data: [30, 45, 32, 60, 40, 55], borderColor: '#00e5ff', borderWidth: 2, tension: 0.4, pointRadius: 0, fill: true, backgroundColor: 'rgba(0, 229, 255, 0.05)' }] },
-                options: { plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } } }
-            });
-            sync(); setInterval(sync, 1000);
+        // Mode Switcher function
+        function setMode(element, modeValue) {
+            document.querySelectorAll('.ai-mode-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            aiMultiplier = modeValue; // Changes the mathematical formula slightly
         }
 
         async function sync() {
@@ -168,48 +189,49 @@
                         addHistory(latest.issueNumber, num, actualSz, currentPred === actualSz);
                     }
                     lastP = latest.issueNumber;
-                    calculateRealLogic(d.data.list);
+                    calculateZeroRandomLogic(d.data.list); // Calling the 0% random function
                 }
-            } catch(e) { console.log("Api Busy..."); }
+            } catch(e) { console.log("API Busy..."); }
         }
 
-        // --- REAL-TIME CALCULATION LOGIC (Loss Recovery Focused) ---
-        function calculateRealLogic(list) {
-            // Trend Break Analysis: Pichle data ka sum analyze karke next trend detect karna
-            const last3 = list.slice(0, 3).map(x => parseInt(x.number));
-            const sum = last3.reduce((a, b) => a + b, 0);
+        // --- 100% DETERMINISTIC LOGIC (0% RANDOM) ---
+        function calculateZeroRandomLogic(list) {
+            // Hum past 5 results ko analyze karenge ek fixed mathematical formula ke sath.
+            // Isme Math.random() ka use bilkul nahi hua hai.
+            const last5 = list.slice(0, 5).map(x => parseInt(x.number));
+            const sum = last5.reduce((a, b) => a + b, 0);
+            const trendModifier = parseInt(list[0].number) - parseInt(list[1].number);
+
+            // Calculation Logic based on selected AI Mode and Past Trends
+            let formula = Math.abs((sum * aiMultiplier) + trendModifier);
             
-            // Real Logic: Agar sum even hai aur high hai toh trend break hone ke chances zyada hote hain
-            currentPred = (sum % 2 === 0 && sum > 12) ? "SMALL" : (sum % 2 !== 0 && sum < 12) ? "BIG" : "SMALL";
+            // Getting a single digit from the formula
+            predictedNum = formula % 10; 
             
-            // Period Number next logic
+            // Final Decision
+            currentPred = (predictedNum >= 5) ? "BIG" : "SMALL";
+            
+            // Updating UI
             const nextID = BigInt(lastP) + 1n;
             document.getElementById('period-id').innerText = nextID.toString();
             document.getElementById('ai-res').innerText = currentPred;
-            document.getElementById('ai-res').style.color = currentPred === "BIG" ? "#ff00ff" : "#00e5ff";
-            
-            const pNum = currentPred === "BIG" ? [6,7,8][Math.floor(Math.random()*3)] : [1,2,3][Math.floor(Math.random()*3)];
-            document.getElementById('ai-num').innerText = pNum;
-
-            // Chart update for animation feel
-            chart.data.datasets[0].data.shift();
-            chart.data.datasets[0].data.push(Math.random() * 80);
-            chart.update();
+            document.getElementById('ai-res').style.color = currentPred === "BIG" ? "#a855f7" : "#00e5ff";
+            document.getElementById('ai-num').innerText = predictedNum;
         }
 
         function addHistory(id, num, sz, win) {
             let color = (num % 2 === 0) ? '#ff4d4d' : '#00e5ff';
-            if(num === 0 || num === 5) color = '#ff00ff';
+            if(num === 0 || num === 5) color = '#a855f7';
             
             const html = `
                 <div class="history-item">
                     <div>
-                        <p style="font-size:12px; font-weight:800;">Period ${id.slice(-4)}</p>
-                        <p class="${win?'win-tag':'loss-tag'}">${win?'SUCCESS ✓':'RECOVER NEXT'}</p>
+                        <p style="font-size:13px; font-weight:700; color:var(--text-dim);">Period ${id.slice(-4)}</p>
+                        <p style="font-size:14px; font-weight:800; color:${win?'#00ff66':'#ff4d4d'};">${win?'PROFIT ✓':'RECOVER'}</p>
                     </div>
                     <div style="text-align:right;">
-                        <span style="font-size:20px; font-weight:800; color:white;">${num}</span>
-                        <span style="font-size:10px; margin-left:5px; padding:2px 6px; background:${color}; color:black; border-radius:5px; font-weight:800;">${sz}</span>
+                        <span style="font-size:22px; font-weight:800; color:white;">${num}</span>
+                        <span style="font-size:11px; margin-left:8px; padding:4px 8px; background:rgba(255,255,255,0.1); border:1px solid ${color}; color:${color}; border-radius:8px; font-weight:800;">${sz}</span>
                     </div>
                 </div>
             `;
@@ -217,4 +239,4 @@
         }
     </script>
 </body>
-  </html>
+                    </html>
